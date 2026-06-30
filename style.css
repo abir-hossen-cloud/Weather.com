@@ -1,0 +1,146 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+}
+
+/* 🎥 Moving Gradient Background */
+body {
+    background: linear-gradient(-45deg, #2c3e50, #032729, #171818, #d2d1db);
+    background-size: 400% 400%; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    animation: gradientAnimation 12s ease infinite;
+}
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 📦 Glassmorphism Card Fade-in */
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    animation: cardFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* 🔍 Search Input */
+.search {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.search input {
+    border: 0;
+    outline: 0;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 10px 25px;
+    height: 50px;
+    border-radius: 30px;
+    flex: 1;
+    margin-right: 16px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.search input::placeholder {
+    color: rgba(12, 11, 11, 0.7);
+}
+
+.search input:hover{
+    background-color: darkcyan;
+}
+.search input:focus {
+    flex: 1.1;
+    background: #fff;
+    color: #333;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* ⚡ Elastic Hover Search Button */
+.search button {
+    border: 0;
+    outline: 0;
+    background: #fff;
+    color: #333;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                background-color 0.3s ease, 
+                color 0.3s ease;
+    will-change: transform;
+}
+
+.search button:hover {
+    transform: scale(1.15) rotate(15deg);
+    background: #edf0f0;
+    color: #0c0000;
+    box-shadow: 0 8px 20px rgba(0, 242, 254, 0.4);
+}
+
+.search button:active {
+    transform: scale(0.92) rotate(0deg);
+    transition: transform 0.1s ease;
+}
+
+/* ✨ Neon Text Glow Animation */
+@keyframes textGlow {
+    0% { text-shadow: 0 0 5px rgba(255, 255, 255, 0.3); }
+    50% { text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 25px rgba(0, 242, 254, 0.6); }
+    100% { text-shadow: 0 0 5px rgba(255, 255, 255, 0.3); }
+}
+
+.weather-info h1 {
+    font-size: 60px;
+    font-weight: 600;
+    margin-top: 10px;
+    animation: textGlow 3s ease-in-out infinite;
+}
+
+.weather-info h2 {
+    font-size: 32px;
+    font-weight: 400;
+    animation: textGlow 3s ease-in-out infinite;
+}
+
+.weather-info p {
+    font-size: 18px;
+    margin-top: 8px;
+    text-transform: capitalize;
+    color: rgba(255, 255, 255, 0.9);
+}
